@@ -541,7 +541,14 @@ render_project <- function(
     }
   }
 
-  result <- run_quarto_render(projects, envvars, quiet, on_line)
+  # A process rendering again starts its pages over.
+  on_restart <- function(k) {
+    started[[k]] <<- character()
+    starts[[k]] <<- numeric()
+    ends[[k]] <<- NA_real_
+  }
+
+  result <- run_quarto_render(projects, envvars, quiet, on_line, on_restart)
   if (result$status != 0) {
     cli::cli_abort(c(
       "Quarto failed to render the site.",
@@ -611,9 +618,17 @@ format_secs <- function(x) {
 # Quarto process. The environment variables are set only while Quarto runs,
 # so the progress step's messages aren't colored as for the pages. `on_line`
 # is called with each line Quarto writes to stderr, where its progress goes,
-# and the index of the project it is from. Returns the exit status and, if a
-# render failed, its stderr.
-run_quarto_render <- function(projects, envvars, quiet, on_line = NULL) {
+# and the index of the project it is from, and `on_restart` with the index of
+# a project rendered again (see quarto_cache_locked()). Returns the exit
+# status and, if a render failed, its stderr.
+run_quarto_render <- function(
+  projects,
+  envvars,
+  quiet,
+  on_line = NULL,
+  on_restart = NULL,
+  max_attempts = 3
+) {
   # Colored output, as in a terminal; see ansi_to_html(). QUARTO_R, unless set
   # already, makes Quarto run the pages' code with this R.
   local_envvars(c(
@@ -621,18 +636,7 @@ run_quarto_render <- function(projects, envvars, quiet, on_line = NULL) {
     R_CLI_NUM_COLORS = "256",
     if (!nzchar(Sys.getenv("QUARTO_R"))) c(QUARTO_R = R.home("bin"))
   ))
-  # Not quarto::quarto_render(): its `quiet` passes `--quiet`, which drops
-  # Quarto's error messages too. Without it, Quarto writes its progress and
-  # errors to stderr, kept here to show the error.
-  procs <- lapply(projects, function(dir) {
-    processx::process$new(
-      quarto::quarto_path(),
-      c("render", dir),
-      stdout = if (quiet) NULL else "|",
-      stderr = "|",
-      cleanup_tree = TRUE
-    )
-  })
+  procs <- lapply(projects, quarto_render_process, quiet = quiet)
   on.exit(
     for (proc in procs) {
       proc$kill_tree()
@@ -641,6 +645,7 @@ run_quarto_render <- function(projects, envvars, quiet, on_line = NULL) {
   )
 
   stderr <- lapply(procs, function(proc) character())
+  attempts <- rep(1L, length(procs))
   running <- rep(TRUE, length(procs))
   while (any(running)) {
     processx::poll(procs[running], 200)
@@ -663,8 +668,21 @@ run_quarto_render <- function(projects, envvars, quiet, on_line = NULL) {
         next
       }
       proc$wait()
-      running[[k]] <- FALSE
       status <- proc$get_exit_status()
+      if (
+        status != 0 &&
+          attempts[[k]] < max_attempts &&
+          quarto_cache_locked(stderr[[k]])
+      ) {
+        if (!is.null(on_restart)) {
+          on_restart(k)
+        }
+        attempts[[k]] <- attempts[[k]] + 1L
+        stderr[[k]] <- character()
+        procs[[k]] <- quarto_render_process(projects[[k]], quiet)
+        next
+      }
+      running[[k]] <- FALSE
       # One failed page fails the build, so the other processes are stopped.
       if (status != 0) {
         return(list(
@@ -675,6 +693,32 @@ run_quarto_render <- function(projects, envvars, quiet, on_line = NULL) {
     }
   }
   list(status = 0L, stderr = "")
+}
+
+# A Quarto process rendering the project in `dir`. Not quarto::quarto_render():
+# its `quiet` passes `--quiet`, which drops Quarto's error messages too.
+# Without it, Quarto writes its progress and errors to stderr, kept to show the
+# error.
+quarto_render_process <- function(dir, quiet) {
+  processx::process$new(
+    quarto::quarto_path(),
+    c("render", dir),
+    stdout = if (quiet) NULL else "|",
+    stderr = "|",
+    cleanup_tree = TRUE
+  )
+}
+
+# Did Quarto fail as another Quarto process held its cache? Quarto keeps the
+# themes it compiles in a SQLite database shared by all its processes
+# (~/.cache/quarto/sass/<version>/sass.kv), and doesn't wait for its lock.
+# Opening the database writes to it if it doesn't exist yet (creating it and
+# writing its version), so processes started together on a machine without
+# one, such as a CI runner, all create it at once and all but one may fail
+# with "database is locked". This happens as the first page is rendered, so a
+# process rendered again loses little, and then finds the database.
+quarto_cache_locked <- function(stderr) {
+  any(grepl("database is locked", stderr, fixed = TRUE))
 }
 
 # The files Quarto renders in the project `dir`: those it can render, outside

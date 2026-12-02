@@ -1091,3 +1091,67 @@ test_that("render_time_bullets() sums the reference and other pages", {
     structure(character(), names = character())
   )
 })
+
+test_that("run_quarto_render() renders again when Quarto's cache was locked", {
+  # Fake Quarto processes: the first render of a project, in a folder of its
+  # own, fails as Quarto does on a locked cache, a second one succeeds, and
+  # "bad" fails otherwise.
+  dir <- withr::local_tempdir()
+  projects <- file.path(dir, c("a", "b"))
+  dir.create(projects[[1]])
+  dir.create(projects[[2]])
+  local_mocked_bindings(quarto_render_process = function(dir, quiet) {
+    code <- sprintf(
+      paste(
+        "dir <- %s",
+        "if (basename(dir) == 'bad') { message('ERROR: bad'); quit(status = 1) }",
+        "if (!file.exists(file.path(dir, 'tried'))) {",
+        "  file.create(file.path(dir, 'tried'))",
+        "  message('ERROR: database is locked (Quarto cache: sass.kv)')",
+        "  quit(status = 1)",
+        "}",
+        "message('[1/1] index.qmd')",
+        sep = "\n"
+      ),
+      deparse(dir)
+    )
+    processx::process$new(
+      file.path(R.home("bin"), "Rscript"),
+      c("-e", code),
+      stderr = "|"
+    )
+  })
+
+  restarted <- integer()
+  lines <- character()
+  result <- run_quarto_render(
+    projects,
+    character(),
+    quiet = TRUE,
+    on_line = function(line, k) {
+      lines <<- c(lines, line)
+    },
+    on_restart = function(k) {
+      restarted <<- c(restarted, k)
+    }
+  )
+  expect_identical(result$status, 0L)
+  expect_setequal(restarted, 1:2)
+  expect_identical(sum(lines == "[1/1] index.qmd"), 2L)
+
+  # It gives up after `max_attempts`, and other errors aren't retried.
+  unlink(file.path(projects, "tried"))
+  result <- run_quarto_render(
+    projects[[1]],
+    character(),
+    quiet = TRUE,
+    max_attempts = 1
+  )
+  expect_identical(result$status, 1L)
+  expect_match(result$stderr, "database is locked")
+  bad <- file.path(dir, "bad")
+  dir.create(bad)
+  result <- run_quarto_render(c(bad, projects[[2]]), character(), quiet = TRUE)
+  expect_identical(result$status, 1L)
+  expect_identical(result$stderr, "ERROR: bad")
+})
