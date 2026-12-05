@@ -26,14 +26,14 @@
 
 Source: [`DESCRIPTION`](https://github.com/bjarkehautop/quartodown/blob/HEAD/DESCRIPTION)
 
-Hautop Kristensen B (2026). *quartodown: Package Websites Built Entirely with ‘Quarto’*. R package version 0.1.0.9000, <https://bjarkehautop.github.io/quartodown/>.
+Hautop Kristensen B (2026). *quartodown: Package Websites Built Entirely with ‘Quarto’*. R package version 0.1.1, <https://bjarkehautop.github.io/quartodown/>.
 
 ``` bibtex
 @Manual{,
   title = {quartodown: Package Websites Built Entirely with 'Quarto'},
   author = {Bjarke {Hautop Kristensen}},
   year = {2026},
-  note = {R package version 0.1.0.9000},
+  note = {R package version 0.1.1},
   url = {https://bjarkehautop.github.io/quartodown/},
 }
 ```

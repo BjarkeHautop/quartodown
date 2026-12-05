@@ -2,7 +2,7 @@
 
 Source: [`NEWS.md`](https://github.com/bjarkehautop/quartodown/blob/HEAD/NEWS.md)
 
-## quartodown (development version)
+## quartodown 0.1.1
 
 ### New features
 
