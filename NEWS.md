@@ -1,4 +1,4 @@
-# quartodown (development version)
+# quartodown 0.1.1
 
 ## New features
 
