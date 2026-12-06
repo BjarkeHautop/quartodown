@@ -88,7 +88,7 @@
     "href": "reference/use_quartodown_action.html#examples",
     "title": "Set up a GitHub Actions workflow that publishes the site",
     "section": "Examples",
-    "text": "Examples\n\npkg &lt;- tempfile(\"examplepkg\")\ndir.create(pkg)\nwrite(\n  \"Package: examplepkg\\nVersion: 0.0.0.9000\",\n  file.path(pkg, \"DESCRIPTION\")\n)\nuse_quartodown_action(pkg)\n#&gt; ✔ Wrote /tmp/RtmpbsGDU5/examplepkg19467ba48817/.github/workflows/quartodown.yaml.\n#&gt; ✔ Added `^\\.github$` to /tmp/RtmpbsGDU5/examplepkg19467ba48817/.Rbuildignore.\n#&gt; \n#&gt; Next steps:\n#&gt; 1. Commit and push the workflow.\n#&gt; 2. Once its first run has created the `gh-pages` branch, go to the Pages\n#&gt; section of the repository's settings on GitHub and choose to deploy from that\n#&gt; branch.\nlist.files(pkg, recursive = TRUE, all.files = TRUE)\n#&gt; [1] \".github/workflows/quartodown.yaml\" \".Rbuildignore\"                    \n#&gt; [3] \"DESCRIPTION\"\nunlink(pkg, recursive = TRUE)"
+    "text": "Examples\n\npkg &lt;- tempfile(\"examplepkg\")\ndir.create(pkg)\nwrite(\n  \"Package: examplepkg\\nVersion: 0.0.0.9000\",\n  file.path(pkg, \"DESCRIPTION\")\n)\nuse_quartodown_action(pkg)\n#&gt; ✔ Wrote /tmp/RtmpTCRWZz/examplepkg1a687386077e/.github/workflows/quartodown.yaml.\n#&gt; ✔ Added `^\\.github$` to /tmp/RtmpTCRWZz/examplepkg1a687386077e/.Rbuildignore.\n#&gt; \n#&gt; Next steps:\n#&gt; 1. Commit and push the workflow.\n#&gt; 2. Once its first run has created the `gh-pages` branch, go to the Pages\n#&gt; section of the repository's settings on GitHub and choose to deploy from that\n#&gt; branch.\nlist.files(pkg, recursive = TRUE, all.files = TRUE)\n#&gt; [1] \".github/workflows/quartodown.yaml\" \".Rbuildignore\"                    \n#&gt; [3] \"DESCRIPTION\"\nunlink(pkg, recursive = TRUE)"
   },
   {
     "objectID": "LICENSE.html",
@@ -151,7 +151,7 @@
     "href": "authors.html#citation",
     "title": "Authors and Citation",
     "section": "Citation",
-    "text": "Citation\n\nSource: DESCRIPTION\n\n\nHautop Kristensen B (2026). quartodown: Package Websites Built Entirely with ‘Quarto’. R package version 0.1.1, https://bjarkehautop.github.io/quartodown/.\n\n@Manual{,\n  title = {quartodown: Package Websites Built Entirely with 'Quarto'},\n  author = {Bjarke {Hautop Kristensen}},\n  year = {2026},\n  note = {R package version 0.1.1},\n  url = {https://bjarkehautop.github.io/quartodown/},\n}"
+    "text": "Citation\n\nSource: DESCRIPTION\n\n\nHautop Kristensen B (2026). quartodown: Package Websites Built Entirely with ‘Quarto’. R package version 0.1.1.9000, https://bjarkehautop.github.io/quartodown/.\n\n@Manual{,\n  title = {quartodown: Package Websites Built Entirely with 'Quarto'},\n  author = {Bjarke {Hautop Kristensen}},\n  year = {2026},\n  note = {R package version 0.1.1.9000},\n  url = {https://bjarkehautop.github.io/quartodown/},\n}"
   },
   {
     "objectID": "reference/use_quartodown.html",
@@ -200,7 +200,7 @@
     "href": "reference/use_quartodown.html#examples",
     "title": "Set up a package to use quartodown",
     "section": "Examples",
-    "text": "Examples\n\npkg &lt;- tempfile(\"examplepkg\")\ndir.create(pkg)\nwrite(\n  \"Package: examplepkg\\nVersion: 0.0.0.9000\",\n  file.path(pkg, \"DESCRIPTION\")\n)\nuse_quartodown(pkg)\n#&gt; ✔ Wrote /tmp/Rtmp4FpP6F/examplepkg19488b4b871/_quartodown/_quartodown.yml (edit this to group your functions).\n#&gt; ✔ Added `_quarto/*` and `!_quarto/_freeze/` to /tmp/Rtmp4FpP6F/examplepkg19488b4b871/.gitignore.\n#&gt; ✔ Added `^docs$`, `^_quarto$`, and `^_quartodown$` to /tmp/Rtmp4FpP6F/examplepkg19488b4b871/.Rbuildignore.\n#&gt; \n#&gt; Next steps:\n#&gt; 1. Edit _quartodown/_quartodown.yml to group your functions the way you want.\n#&gt; 2. Build and preview the site with `quartodown::build_site()`.\nreadLines(file.path(pkg, \"_quartodown\", \"_quartodown.yml\"))\n#&gt; [1] \"# Configuration for quartodown::build_site(). See\"                    \n#&gt; [2] \"# vignette(\\\"customizing\\\", package = \\\"quartodown\\\") for all fields.\"\n#&gt; [3] \"\"                                                                     \n#&gt; [4] \"reference:\"                                                           \n#&gt; [5] \"  - title: All functions\"                                             \n#&gt; [6] \"    contents:\"                                                        \n#&gt; [7] \"      []\"\nunlink(pkg, recursive = TRUE)"
+    "text": "Examples\n\npkg &lt;- tempfile(\"examplepkg\")\ndir.create(pkg)\nwrite(\n  \"Package: examplepkg\\nVersion: 0.0.0.9000\",\n  file.path(pkg, \"DESCRIPTION\")\n)\nuse_quartodown(pkg)\n#&gt; ✔ Wrote /tmp/RtmpMNctmW/examplepkg1a6a6b461e57/_quartodown/_quartodown.yml (edit this to group your functions).\n#&gt; ✔ Added `_quarto/*` and `!_quarto/_freeze/` to /tmp/RtmpMNctmW/examplepkg1a6a6b461e57/.gitignore.\n#&gt; ✔ Added `^docs$`, `^_quarto$`, and `^_quartodown$` to /tmp/RtmpMNctmW/examplepkg1a6a6b461e57/.Rbuildignore.\n#&gt; \n#&gt; Next steps:\n#&gt; 1. Edit _quartodown/_quartodown.yml to group your functions the way you want.\n#&gt; 2. Build and preview the site with `quartodown::build_site()`.\nreadLines(file.path(pkg, \"_quartodown\", \"_quartodown.yml\"))\n#&gt; [1] \"# Configuration for quartodown::build_site(). See\"                    \n#&gt; [2] \"# vignette(\\\"customizing\\\", package = \\\"quartodown\\\") for all fields.\"\n#&gt; [3] \"\"                                                                     \n#&gt; [4] \"reference:\"                                                           \n#&gt; [5] \"  - title: All functions\"                                             \n#&gt; [6] \"    contents:\"                                                        \n#&gt; [7] \"      []\"\nunlink(pkg, recursive = TRUE)"
   },
   {
     "objectID": "NEWS.html",
@@ -208,6 +208,13 @@
     "title": "Changelog",
     "section": "",
     "text": "Source: NEWS.md"
+  },
+  {
+    "objectID": "NEWS.html#quartodown-development-version",
+    "href": "NEWS.html#quartodown-development-version",
+    "title": "Changelog",
+    "section": "quartodown (development version)",
+    "text": "quartodown (development version)"
   },
   {
     "objectID": "NEWS.html#quartodown-0.1.1",

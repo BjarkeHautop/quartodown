@@ -51,9 +51,9 @@ write(
   file.path(pkg, "DESCRIPTION")
 )
 use_quartodown(pkg)
-#> ✔ Wrote /tmp/Rtmp4FpP6F/examplepkg19488b4b871/_quartodown/_quartodown.yml (edit this to group your functions).
-#> ✔ Added `_quarto/*` and `!_quarto/_freeze/` to /tmp/Rtmp4FpP6F/examplepkg19488b4b871/.gitignore.
-#> ✔ Added `^docs$`, `^_quarto$`, and `^_quartodown$` to /tmp/Rtmp4FpP6F/examplepkg19488b4b871/.Rbuildignore.
+#> ✔ Wrote /tmp/RtmpMNctmW/examplepkg1a6a6b461e57/_quartodown/_quartodown.yml (edit this to group your functions).
+#> ✔ Added `_quarto/*` and `!_quarto/_freeze/` to /tmp/RtmpMNctmW/examplepkg1a6a6b461e57/.gitignore.
+#> ✔ Added `^docs$`, `^_quarto$`, and `^_quartodown$` to /tmp/RtmpMNctmW/examplepkg1a6a6b461e57/.Rbuildignore.
 #> 
 #> Next steps:
 #> 1. Edit _quartodown/_quartodown.yml to group your functions the way you want.
