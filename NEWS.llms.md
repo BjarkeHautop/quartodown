@@ -4,6 +4,10 @@ Source: [`NEWS.md`](https://github.com/bjarkehautop/quartodown/blob/HEAD/NEWS.md
 
 ## quartodown (development version)
 
+### Bug fixes
+
+- `build_site(freeze = TRUE, workers = )` keeps the new results of the pages it ran. Each Quarto process copied back its whole `_freeze/`, so a process that didn’t render a page could overwrite that page’s new results with the old ones, and the page ran again in every later build.
+
 ## quartodown 0.1.1
 
 ### New features
