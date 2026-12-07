@@ -220,13 +220,34 @@ merge_shard_sites <- function(path, projects, shards, dest) {
         write_utf8(link_shard_pages(html, page, others), file)
       }
     }
-    freeze <- file.path(projects[[k]], "_freeze")
-    if (dir.exists(freeze)) {
-      copy_dir(freeze, file.path(project_dir(path), "_freeze"))
-    }
+    copy_shard_freeze(path, projects[[k]], shards[[k]])
   }
   join_search_json(file.path(sites, "search.json"), dest)
   join_sitemaps(file.path(sites, "sitemap.xml"), dest)
+  invisible()
+}
+
+# Copies the freeze results of a shard's own `pages` back into the project,
+# with the libraries they use (_freeze/site_libs/). A shard starts with a copy
+# of the project's whole _freeze/ and updates only its own pages' results, so
+# copying back the rest would overwrite the results another shard just
+# updated with the stale ones it started with.
+copy_shard_freeze <- function(path, project, pages) {
+  freeze <- file.path(project, "_freeze")
+  if (!dir.exists(freeze)) {
+    return(invisible())
+  }
+  dest <- file.path(project_dir(path), "_freeze")
+  for (dir in sub("\\.[^./]+$", "", pages)) {
+    if (dir.exists(file.path(freeze, dir))) {
+      # Replaced whole, so figures the page no longer makes are dropped.
+      unlink(file.path(dest, dir), recursive = TRUE)
+      copy_dir(file.path(freeze, dir), file.path(dest, dir))
+    }
+  }
+  if (dir.exists(file.path(freeze, "site_libs"))) {
+    copy_dir(file.path(freeze, "site_libs"), file.path(dest, "site_libs"))
+  }
   invisible()
 }
 

@@ -156,6 +156,58 @@ test_that("merge_shard_sites() joins the shards' sites", {
   ))
 })
 
+test_that("merge_shard_sites() keeps the freeze results each shard rendered", {
+  path <- withr::local_tempdir()
+  scratch <- withr::local_tempdir()
+  # Shard 1 renders a, shard 2 renders b. Each starts with a copy of the
+  # project's _freeze/, so each has stale results for both pages.
+  shards <- list("a.qmd", "b.qmd")
+  sites <- file.path(scratch, c("site-1", "site-2"))
+  projects <- structure(file.path(scratch, c("p-1", "p-2")), site = sites)
+  write <- function(lines, ...) {
+    file <- file.path(...)
+    dir.create(dirname(file), recursive = TRUE, showWarnings = FALSE)
+    writeLines(lines, file)
+  }
+  result <- function(dir, page) {
+    file.path(dir, "_freeze", page, "execute-results", "html.json")
+  }
+  for (k in 1:2) {
+    write("x", sites[k], "index.html")
+    write("stale a", result(projects[k], "a"))
+    write("stale b", result(projects[k], "b"))
+    write("stale figure", projects[k], "_freeze", "b", "figure-html", "old.png")
+    write("lib", projects[k], "_freeze", "site_libs", "lib.js")
+  }
+  write("fresh a", result(projects[1], "a"))
+  write("fresh b", result(projects[2], "b"))
+  unlink(
+    file.path(projects[2], "_freeze", "b", "figure-html"),
+    recursive = TRUE
+  )
+  write("example", path, "_quarto", "_freeze", "quartodown", "ex.json")
+
+  # In either order.
+  for (order in list(1:2, 2:1)) {
+    merge_shard_sites(
+      path,
+      structure(projects[order], site = sites[order]),
+      shards[order],
+      file.path(path, "docs")
+    )
+    project <- file.path(path, "_quarto")
+    expect_identical(readLines(result(project, "a")), "fresh a")
+    expect_identical(readLines(result(project, "b")), "fresh b")
+    expect_false(dir.exists(file.path(project, "_freeze", "b", "figure-html")))
+    expect_true(file.exists(
+      file.path(project, "_freeze", "site_libs", "lib.js")
+    ))
+    expect_true(file.exists(
+      file.path(project, "_freeze", "quartodown", "ex.json")
+    ))
+  }
+})
+
 test_that("one_process_reason() finds pages that read other pages", {
   dir <- withr::local_tempdir()
   writeLines(c("---", "title: A", "---"), file.path(dir, "a.qmd"))
