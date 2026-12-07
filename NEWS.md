@@ -7,6 +7,9 @@
   didn't render a page could overwrite that page's new results with the old
   ones, and the page ran again in every later build.
 
+- In the dark theme, section headers in navbar menus (`text:` items such as
+  "Tutorials") are readable: they were near-black on the dark menu.
+
 # quartodown 0.1.1
 
 ## New features

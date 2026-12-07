@@ -49,6 +49,10 @@ $dropdown-color: $body-color;
 $dropdown-link-color: $body-color;
 $dropdown-link-hover-color: #eeeeee;
 $dropdown-link-hover-bg: $gray-600;
+// Section headers in navbar menus (`text: "Tutorials"`). Bootstrap's default,
+// `$gray-600`, is near-black on this scale (1.8:1 on the menu); muted text
+// gives 7.3:1 and stays below the menu items, as in the light theme.
+$dropdown-header-color: $text-muted;
 // Bootstrap's translucent black, invisible on the dark page: dividers between
 // menu items (`text: "---"`) and the menu's border.
 $dropdown-border-color: rgba(255, 255, 255, 0.175);
