@@ -32,7 +32,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script><link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
 <link href="site_libs/bootstrap/bootstrap-170d0cf0540ba359aa1d99f395a9d4ee.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-4adabcaa3e5f74716915fb4b37ff1229.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-dark-1e2c14130bf3e8cda4e0f45985cb320d.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
 <link href="site_libs/bootstrap/bootstrap-170d0cf0540ba359aa1d99f395a9d4ee.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
@@ -358,8 +358,9 @@ visitors who prefer it, before Quarto reads the stored choice.
 <section id="quartodown-development-version" class="level2"><h2 class="anchored" data-anchor-id="quartodown-development-version">quartodown (development version)</h2>
 <section id="bug-fixes" class="level3"><h3 class="anchored" data-anchor-id="bug-fixes">Bug fixes</h3>
 <ul>
-<li>
-<code><a class="quartodown-tip-ref" data-quartodown-tip="t1" href="reference/build_site.html">build_site</a>(freeze = TRUE, workers = )</code> keeps the new results of the pages it ran. Each Quarto process copied back its whole <code>_freeze/</code>, so a process that didn’t render a page could overwrite that page’s new results with the old ones, and the page ran again in every later build.</li>
+<li><p>On a reference page that documents several functions, a lifecycle badge for just one of them, such as <code>lifecycle::<a href="https://lifecycle.r-lib.org/reference/badge.html">badge</a>("deprecated")</code> in a list of the functions, no longer marks all of them as deprecated in the reference index. The index now shows a badge only when it comes first in the description.</p></li>
+<li><p>With <code><a class="quartodown-tip-ref" data-quartodown-tip="t1" href="reference/build_site.html">build_site</a>(freeze = TRUE)</code> and more than one worker, a page whose code changed no longer runs again in every later build. The new results it froze could be overwritten by the old ones from another worker, so the page always looked out of date.</p></li>
+<li><p>In the dark theme, section headers in navbar menus (<code>text:</code> items such as “Tutorials”) are readable: they were near-black on the dark menu.</p></li>
 </ul></section></section><section id="quartodown-0.1.1" class="level2"><h2 class="anchored" data-anchor-id="quartodown-0.1.1">quartodown 0.1.1</h2>
 <section id="new-features" class="level3"><h3 class="anchored" data-anchor-id="new-features">New features</h3>
 <ul>

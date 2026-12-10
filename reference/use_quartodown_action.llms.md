@@ -37,8 +37,8 @@ write(
   file.path(pkg, "DESCRIPTION")
 )
 use_quartodown_action(pkg)
-#> ✔ Wrote /tmp/Rtmp1ntflL/examplepkg195632a0398e/.github/workflows/quartodown.yaml.
-#> ✔ Added `^\.github$` to /tmp/Rtmp1ntflL/examplepkg195632a0398e/.Rbuildignore.
+#> ✔ Wrote /tmp/RtmpZH5Bqn/examplepkg19949c50dd2/.github/workflows/quartodown.yaml.
+#> ✔ Added `^\.github$` to /tmp/RtmpZH5Bqn/examplepkg19949c50dd2/.Rbuildignore.
 #> 
 #> Next steps:
 #> 1. Commit and push the workflow.
