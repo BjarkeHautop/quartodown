@@ -566,7 +566,7 @@ render_project <- function(
   times <- unlist(lapply(seq_along(projects), function(k) {
     stats::setNames(diff(c(starts[[k]], ends[[k]])), started[[k]])
   }))
-  cli::cli_bullets(render_time_bullets(times))
+  cli::cli_bullets(render_time_bullets(times, processes = length(projects)))
   invisible()
 }
 
@@ -582,8 +582,9 @@ rendering_file <- function(line) {
 
 # cli bullets with the seconds Quarto took for the pages in `times` (named by
 # file): the reference pages together, each vignette, slowest first (the ten
-# slowest, the rest together), the home page, and the other pages together.
-render_time_bullets <- function(times, max_vignettes = 10) {
+# slowest, the rest together), the home page, and the other pages together. A
+# group of several pages also shows the time per page.
+render_time_bullets <- function(times, max_vignettes = 10, processes = 1) {
   file <- as.character(names(times))
   is_ref <- startsWith(file, "reference/") & file != "reference/index.qmd"
   is_vignette <- startsWith(file, "vignettes/")
@@ -591,9 +592,16 @@ render_time_bullets <- function(times, max_vignettes = 10) {
   is_other <- !(is_ref | is_vignette | is_home)
 
   group <- function(x, label) {
-    if (length(x) > 0) {
-      plural <- if (length(x) == 1) "" else "s"
-      sprintf("%d %s%s: %s", length(x), label, plural, format_secs(sum(x)))
+    if (length(x) == 1) {
+      sprintf("1 %s: %s", label, format_secs(x))
+    } else if (length(x) > 1) {
+      sprintf(
+        "%d %ss: %s (%s each)",
+        length(x),
+        label,
+        format_secs(sum(x)),
+        format_secs(mean(x))
+      )
     }
   }
   vignettes <- sort(times[is_vignette], decreasing = TRUE)
@@ -607,7 +615,12 @@ render_time_bullets <- function(times, max_vignettes = 10) {
     },
     group(times[is_other], "other page")
   )
-  cli_lines(lines, "*")
+  bullets <- cli_lines(lines, "*")
+  if (processes > 1 && length(bullets) > 0) {
+    header <- sprintf("Time per page, summed over %d processes:", processes)
+    bullets <- c(stats::setNames(header, ""), bullets)
+  }
+  bullets
 }
 
 format_secs <- function(x) {
