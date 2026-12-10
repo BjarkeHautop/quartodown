@@ -10,6 +10,8 @@ Source: [`NEWS.md`](https://github.com/bjarkehautop/quartodown/blob/HEAD/NEWS.md
 
 - With `build_site(freeze = TRUE)` and more than one worker, a page whose code changed no longer runs again in every later build. The new results it froze could be overwritten by the old ones from another worker, so the page always looked out of date.
 
+- With more than one worker, the render times `build_site()` reports for the pages now say that they are summed over the Quarto processes, so they no longer seem to exceed the time the render took. A group of several pages also shows the time per page.
+
 - In the dark theme, section headers in navbar menus (`text:` items such as “Tutorials”) are readable: they were near-black on the dark menu.
 
 ## quartodown 0.1.1
