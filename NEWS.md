@@ -2,10 +2,15 @@
 
 ## Bug fixes
 
-- `build_site(freeze = TRUE, workers = )` keeps the new results of the pages it
-  ran. Each Quarto process copied back its whole `_freeze/`, so a process that
-  didn't render a page could overwrite that page's new results with the old
-  ones, and the page ran again in every later build.
+- On a reference page that documents several functions, a lifecycle badge for
+  just one of them, such as `lifecycle::badge("deprecated")` in a list of the
+  functions, no longer marks all of them as deprecated in the reference index.
+  The index now shows a badge only when it comes first in the description.
+
+- With `build_site(freeze = TRUE)` and more than one worker, a page whose code
+  changed no longer runs again in every later build. The new results it froze
+  could be overwritten by the old ones from another worker, so the page always
+  looked out of date.
 
 - In the dark theme, section headers in navbar menus (`text:` items such as
   "Tutorials") are readable: they were near-black on the dark menu.

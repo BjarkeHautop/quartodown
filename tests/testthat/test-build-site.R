@@ -1360,6 +1360,50 @@ test_that("build_reference_qmd() shows lifecycle badges, and has_lifecycle() sel
   expect_true(grep("new()", lines, fixed = TRUE) < deprecated)
 })
 
+test_that("only a lifecycle badge that leads the description is the topic's", {
+  dir <- new_pkg_with_man()
+  badge <- paste0(
+    "\\ifelse{html}{\\href{https://lifecycle.r-lib.org/articles/stages.html#deprecated}",
+    "{\\figure{lifecycle-deprecated.svg}{options: alt='[Deprecated]'}}}",
+    "{\\strong{[Deprecated]}}"
+  )
+  rd <- function(name, description) {
+    writeLines(
+      c(
+        paste0("\\name{", name, "}"),
+        paste0("\\alias{", name, "}"),
+        paste0("\\title{", name, "}"),
+        paste0("\\usage{", name, "()}"),
+        "\\description{",
+        description,
+        "}"
+      ),
+      file.path(dir, "man", paste0(name, ".Rd"))
+    )
+  }
+  # A comment before the badge still leaves it leading.
+  rd("leading", c("% generated", "", badge, "", "Use new() instead."))
+  # A badge for one function of a shared page isn't the page's.
+  rd(
+    "shared",
+    c(
+      "Some functions:",
+      "\\itemize{",
+      "\\item \\code{a}: A.",
+      paste0("\\item \\code{b}: ", badge, " B."),
+      "}"
+    )
+  )
+  rd("later", c("Some text first.", "", badge))
+
+  topics <- rd_topics(dir)
+  lifecycles <- lapply(topics, `[[`, "lifecycle")
+  names(lifecycles) <- vapply(topics, `[[`, character(1), "name")
+  expect_identical(lifecycles$leading, "deprecated")
+  expect_null(lifecycles$shared)
+  expect_null(lifecycles$later)
+})
+
 test_that("a reference section titled internal is hidden, but its topics count as listed", {
   dir <- new_pkg_with_man()
   write_rd(dir, "foo")

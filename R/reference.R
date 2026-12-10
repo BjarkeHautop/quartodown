@@ -47,8 +47,31 @@ rd_topics <- function(path) {
 
 # The lifecycle stage of a topic, e.g. "deprecated", from the badge that
 # usethis/lifecycle put first in `\description{}`: a
-# `\figure{lifecycle-<stage>.svg}`. NULL without one.
+# `\figure{lifecycle-<stage>.svg}`, alone or in the `\ifelse{}`/`\href{}`
+# that `lifecycle::badge()` wraps it in. NULL without one. Only a badge that
+# leads the description is the topic's: one further in, such as in an
+# `\item` for one of the topic's functions, says nothing about the others.
 rd_lifecycle <- function(description) {
+  # The first node of `\description{}` that isn't blank text or a comment.
+  leading <- NULL
+  children <- if (length(description) > 0) description[[1]] else list()
+  for (node in children) {
+    tag <- attr(node, "Rd_tag")
+    blank <- identical(tag, "COMMENT") ||
+      identical(tag, "TEXT") && !nzchar(trimws(paste(node, collapse = "")))
+    if (!blank) {
+      leading <- node
+      break
+    }
+  }
+  leading_tag <- attr(leading, "Rd_tag")
+  if (
+    is.null(leading_tag) ||
+      !leading_tag %in% c("\\figure", "\\ifelse", "\\href")
+  ) {
+    return(NULL)
+  }
+
   first_figure <- function(x) {
     if (identical(attr(x, "Rd_tag"), "\\figure")) {
       return(trimws(paste(unlist(x[[1]]), collapse = "")))
@@ -63,7 +86,7 @@ rd_lifecycle <- function(description) {
     }
     NULL
   }
-  file <- first_figure(description)
+  file <- first_figure(leading)
   if (is.null(file) || !grepl("^lifecycle-", basename(file))) {
     return(NULL)
   }

@@ -102,9 +102,10 @@ quartodown::build_site() # also previews it when interactive
      `internal = TRUE`; `check_internal_links()` warns about `\link{}`s and
      navbar hrefs to pageless ones, which would be plain text or broken. A
      topic's lifecycle stage (`rd_lifecycle()`, from a `lifecycle-<stage>`
-     figure in `\description{}`) is a badge after its names and
-     `has_lifecycle()`'s key. A section titled `internal` (`hidden_block()`)
-     lists topics but isn't shown, as in pkgdown.
+     figure leading `\description{}`; one further in, e.g. in an `\item`, is
+     ignored) is a badge after its names and `has_lifecycle()`'s key. A section
+     titled `internal` (`hidden_block()`) lists topics but isn't shown, as in
+     pkgdown.
    - `authors.qmd` ([R/authors.R](R/authors.R)). `_quartodown.yml`'s
      pkgdown-style `authors:` links names or swaps them for HTML
      (`author_display()`, also in the sidebar and footer) and picks the
